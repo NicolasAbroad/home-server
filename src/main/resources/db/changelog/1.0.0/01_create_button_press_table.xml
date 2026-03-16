@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1.0.0-01_create_button_press_table" author="nicolas_abroad">
+        <createSequence sequenceName="seq_button_press_id" startValue="1" incrementBy="1" />
+        <createTable tableName="button_press" remarks="Button press table">
+            <column name="id" type="int" defaultValueSequenceNext="seq_button_press_id" remarks="Id" >
+                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_button_press" />
+            </column>
+            <column name="type" type="varchar(50)" remarks="Type of button press" >
+                <constraints nullable="false" />
+            </column>
+            <column name="creation_timestamp" type="timestamp" remarks="Creation timestamp" >
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

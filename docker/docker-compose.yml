@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  home-db:
+    container_name: home-db
+    image: postgres:18.3-alpine3.23
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - home-db-volume:/var/lib/postgresql/data/pgdata
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - home-network
+  home-app:
+    container_name: home-app
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    restart: always
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://home-db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "${APP_PORT}:8080"
+    depends_on:
+      - home-db
+    networks:
+      - home-network
+
+volumes:
+  home-db-volume:
+
+networks:
+  home-network:
