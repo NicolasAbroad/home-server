@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1.1.0-01_create_command_history_table" author="nicolas_abroad">
+        <createSequence sequenceName="seq_command_history_id" startValue="1" incrementBy="1" />
+        <createTable tableName="command_history" remarks="Button press table">
+            <column name="id" type="int" defaultValueSequenceNext="seq_command_history_id" remarks="Id" >
+                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_command_history" />
+            </column>
+            <column name="command" type="text" remarks="Executed command" >
+                <constraints nullable="false" />
+            </column>
+            <column name="parameters" type="text" remarks="Parameters of executed command" >
+                <constraints nullable="false" />
+            </column>
+            <column name="creation_timestamp" type="timestamp" remarks="Creation timestamp" >
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>
