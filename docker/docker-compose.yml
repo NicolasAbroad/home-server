@@ -26,8 +26,15 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://home-db:5432/${POSTGRES_DB}
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      # ALSA output for the noise player (e.g. plughw:0,0), list devices with: docker exec home-app aplay -l
+      NOISE_DEVICE: ${NOISE_DEVICE:-}
     ports:
       - "${APP_PORT}:8080"
+    # Sound card access for the noise player
+    devices:
+      - /dev/snd:/dev/snd
+    group_add:
+      - audio
     depends_on:
       - home-db
     networks:
